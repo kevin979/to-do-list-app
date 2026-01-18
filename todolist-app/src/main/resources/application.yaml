@@ -1,0 +1,11 @@
+ktor:
+    application:
+        version: 0.0.1
+        modules:
+            - com.yjr.ApplicationKt.module
+    deployment:
+        port: 9999
+
+database:
+    url: "jdbc:sqlite:todolist.db"
+    show-sql: true

@@ -1,0 +1,104 @@
+openapi: 3.0.3
+
+info:
+  title: Task Management API
+  version: 1.0.0
+  description: 任務 / 標籤 / 狀態管理後端 API
+
+servers:
+  - url: http://127.0.0.1:9999/api
+
+paths:
+
+  /init:
+    get:
+      summary: 資料初始化
+      responses:
+        "200":
+          description: 初始化成功
+
+  /find/status:
+    get:
+      summary: 查詢狀態
+      responses:
+        "200":
+          description: 成功
+
+  /find/task:
+    get:
+      summary: 查詢所有任務
+      responses:
+        "200":
+          description: 成功
+
+  /add/task:
+    post:
+      summary: 新增任務
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddTaskRequest"
+      responses:
+        "200":
+          description: 新增成功
+
+  /find/setting:
+    get:
+      summary: 查詢系統設定
+      responses:
+        "200":
+          description: 成功
+
+  /add/status:
+    post:
+      summary: 新增狀態
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddStatusRequest"
+      responses:
+        "200":
+          description: 新增成功
+
+components:
+  schemas:
+    AddStatusRequest:
+      type: object
+      properties:
+        body:
+          type: object
+          properties:
+            name:
+              type: string
+            color:
+              type: string
+          required:
+            - name
+            - color
+      required:
+        - body
+
+    AddTaskRequest:
+      type: object
+      properties:
+        body:
+          type: object
+          properties:
+            taskTitle:
+              type: string
+            taskContent:
+              type: string
+            statusId:
+              type: string
+            taskDueDate:
+              type: string
+              format: date-time
+          required:
+            - taskTitle
+            - statusId
+      required:
+        - body
